@@ -16,12 +16,16 @@ namespace KatalogOkienkowyWPF
     /// </summary>
     public partial class MainWindow : Window
     {
+        private List<Produkt> produkty;
         public MainWindow()
         {
             InitializeComponent();
 
             //stwórz listę kilku produktów - części komputerowych
-            List<Produkt> produkty = new List<Produkt>
+            //zamiast List<Produkt> produkty = new List<Produkt>
+            //używamy pola klasy MainWindow, żeby można było z tej listy korzystać w
+            //innych metodach klasy MainWindow
+            produkty = new List<Produkt>
             {
                 new Produkt("Procesor Intel Core i9", 1500.00, "Procesory", 10),
                 new Produkt("Karta graficzna NVIDIA GeForce RTX 3080", 4000.00, "Karty graficzne", 5),
@@ -38,6 +42,20 @@ namespace KatalogOkienkowyWPF
             //dopisek.FontSize = 14;
             //stackpanel musi miec x:Name żeby to zadziałało
             //GlownyStackPanel.Children.Add(dopisek);
+        }
+
+        private void ZamknijOkno(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void UsunProdukt(object sender, RoutedEventArgs e)
+        {
+            if (produkty.Count > 0)
+            {
+                EtykietaLiczbaProduktow.Text = produkty.Count.ToString();
+                EtykietaWartoscMagazynu.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
+            }
         }
     }
 }
