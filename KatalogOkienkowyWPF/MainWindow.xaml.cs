@@ -57,5 +57,19 @@ namespace KatalogOkienkowyWPF
                 EtykietaWartoscMagazynu.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
             }
         }
+
+        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Czy na pewno chcesz zamknąć okno?", "Potwierdzenie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.No)
+            {
+                e.Cancel = true; // Anuluj zamknięcie okna
+            }
+        }
+
+        private void z(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
     }
 }

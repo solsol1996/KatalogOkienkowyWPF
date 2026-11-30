@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogOkienkowyWPF"
         mc:Ignorable="d"
-        Title="Katalog okienkowy WPF" Height="500" Width="700" Background="#FF4E3939">
+        Title="Katalog okienkowy WPF" Height="500" Width="700" Background="#FF4E3939" Closing="ZamykanieOkna">
 
     <Grid Margin="10">
         <!-- trzy wiersze, w tym środkowy o dynamicznym rozmiarze -->
