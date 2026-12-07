@@ -94,5 +94,15 @@ namespace KatalogOkienkowyWPF
                 e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
             }
         }
+
+        private void NowyProduktZmianaKategorii(object sender, RoutedEventArgs e)
+        {
+            if(ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem selectedItem)
+            {
+                string wybranaKategoria = selectedItem.Content.ToString() ?? string.Empty;
+                // Tutaj możesz dodać logikę, co zrobić po zmianie kategorii
+                EtykietaPodglad.Text = $"Wybrano kategorię: {wybranaKategoria}";
+            }
+        }
     }
 }
