@@ -50,10 +50,10 @@
             <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"/>
             <!-- cena produktu -->
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Cena:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10" TextChanged="ZmianaTekstu"/>
             <!-- ilość produktu -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Ilość:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10" TextChanged="ZmianaTekstu"/>
             <!-- kategoria produktu -->
             <TextBlock Grid.Row="3" Grid.Column="0" 
                        Text="Kategoria:" VerticalAlignment="Center"/>

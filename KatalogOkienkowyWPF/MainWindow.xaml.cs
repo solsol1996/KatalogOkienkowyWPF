@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Security.Authentication.ExtendedProtection;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -39,6 +40,7 @@ namespace KatalogOkienkowyWPF
             //przeniesione do AktualizujStatystyki() żeby można było z niej korzystać w
             //innych metodach klasy MainWindow
             AktualizujStatystyki();
+            PrzyciskDodaj.IsEnabled = false; // przycisk dodawania produktu jest nieaktywny na początku
         }
         private void AktualizujStatystyki()
         {
@@ -97,12 +99,75 @@ namespace KatalogOkienkowyWPF
 
         private void NowyProduktZmianaKategorii(object sender, RoutedEventArgs e)
         {
-            if(ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem selectedItem)
+            if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem selectedItem)
             {
                 string wybranaKategoria = selectedItem.Content.ToString() ?? string.Empty;
                 // Tutaj możesz dodać logikę, co zrobić po zmianie kategorii
                 EtykietaPodglad.Text = $"Wybrano kategorię: {wybranaKategoria}";
             }
+        }
+
+        private void ZmianaDostempnosci(object sender, RoutedEventArgs e)
+        {
+            if (CheckBoxDostepnoscProduktu.IsChecked == true)
+            {
+                EtykietaPodglad.Text = "Produkt dostępny";
+            }
+            else
+            {
+                EtykietaPodglad.Text = "Produkt niedostępny";
+            }
+        }
+
+        private void ZmianaTekstu(object sender, TextChangedEventArgs e)
+        {
+            TextBox pole = (TextBox)sender;
+
+            if (pole == TextBoxCenaProduktu || pole == TextBoxIloscProduktu)
+            {
+                bool poprawneDane = !string.IsNullOrEmpty(pole.Text);
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+                PrzyciskDodaj.IsEnabled = poprawneDane;
+                if (pole.Text == "")
+                {
+                    poprawneDane = false;
+                }
+                if (double.TryParse(pole.Text, out double wynik))
+                {
+                    if (wynik < 0)
+                    {
+                        poprawneDane = false;
+                    }
+                }
+                else
+                {
+                    poprawneDane = false;
+                }
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+                
+            }
+            if(TextBoxNazwaProduktu.Background == Brushes.White && 
+                TextBoxCenaProduktu.Background == Brushes.White && 
+                TextBoxIloscProduktu.Background == Brushes.White)
+            {
+                PrzyciskDodaj.IsEnabled = true;
+            }
+            else
+            {
+                PrzyciskDodaj.IsEnabled = false;
+            }
+            GenerujPoglad();
+        }
+
+        public void GenerujPoglad()
+        {
+            string pogladProduktu = string.Empty;
+            pogladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}\n";
+            pogladProduktu += $"Cena: {TextBoxCenaProduktu.Text}\n";
+            pogladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}\n";
+            pogladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}\n";
+            pogladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}\n";
+            EtykietaPodglad.Text = pogladProduktu;
         }
     }
 }
